@@ -14,6 +14,10 @@
       "use": "@vercel/static"
     },
     {
+      "src": "mascot.js",
+      "use": "@vercel/static"
+    },
+    {
       "src": "sw.js",
       "use": "@vercel/static"
     },
@@ -46,6 +50,10 @@
     {
       "src": "/levels.js",
       "dest": "/levels.js"
+    },
+    {
+      "src": "/mascot.js",
+      "dest": "/mascot.js"
     },
     {
       "src": "/manifest.json",
