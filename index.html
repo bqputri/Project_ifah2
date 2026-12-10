@@ -53,6 +53,8 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <!-- 100 Level Dataset -->
     <script src="levels.js"></script>
+    <!-- Kawaii Cartoon Mascot Studio Engine -->
+    <script src="mascot.js"></script>
 
     <style>
         body {
@@ -365,7 +367,7 @@
             
             <!-- 1. Tombol Profil & Akun -->
             <button onclick="openProfileModal()" id="btn-header-profile" class="btn-3d px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
-                <span id="nav-profile-avatar">🐱</span>
+                <span id="nav-profile-avatar" class="inline-flex items-center justify-center w-6 h-6 shrink-0">🐱</span>
                 <span id="nav-profile-name" class="hidden md:inline max-w-[90px] truncate">Mochi</span>
                 <span id="nav-profile-level" class="bg-amber-500 text-white text-[10px] px-1.5 py-0.2 rounded-full font-extrabold">Lv.1</span>
             </button>
@@ -421,8 +423,13 @@
         <section id="screen-home" class="bg-white/90 backdrop-blur-sm rounded-3xl p-5 sm:p-8 border-4 border-amber-200 shadow-xl text-center transition-all">
             <!-- Maskot Sambutan -->
             <div class="mb-4 flex flex-col items-center">
-                <div id="home-mascot" class="w-24 h-24 sm:w-28 sm:h-28 bg-amber-100 rounded-full border-4 border-amber-300 flex items-center justify-center text-6xl shadow-inner mb-2 animate-bounce-cute">
-                    🐱
+                <div class="relative group cursor-pointer mb-2" onclick="openMascotStudio()" title="Klik untuk atur & dandani maskotmu!">
+                    <div id="home-mascot" class="w-28 h-28 sm:w-32 sm:h-32 p-2 bg-gradient-to-b from-amber-50 to-pink-50 rounded-full border-4 border-amber-300 flex items-center justify-center shadow-inner animate-bounce-cute transition-transform group-hover:scale-105">
+                        🐱
+                    </div>
+                    <span class="absolute -bottom-1 -right-1 bg-pink-500 hover:bg-pink-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full border-2 border-white shadow-md flex items-center gap-1 transition-transform group-hover:scale-110">
+                        🎨 <span data-i18n="btnEditMascotShort">Atur</span>
+                    </span>
                 </div>
                 <div id="home-mascot-speech" class="bg-pink-100 text-pink-700 px-4 py-1.5 rounded-full text-sm font-semibold border border-pink-200 inline-block">
                     Halo! Aku Mochi! Pilih mode latihanmu yuk! ✨
@@ -507,16 +514,15 @@
 
             </div>
 
-            <!-- Pilihan Maskot Lucu -->
-            <div class="bg-amber-50/80 rounded-2xl p-3 border-2 border-amber-200/70 max-w-md mx-auto">
-                <span class="text-xs font-bold text-amber-800 block mb-2" data-i18n="mascotTitle">Pilih Teman Maskotmu:</span>
-                <div class="flex justify-center gap-3">
-                    <button onclick="selectMascot('🐱', 'Mochi')" class="mascot-btn w-11 h-11 rounded-xl bg-white border-2 border-pink-400 text-2xl shadow-sm hover:scale-110 transition" data-emoji="🐱">🐱</button>
-                    <button onclick="selectMascot('🐰', 'Boba')" class="mascot-btn w-11 h-11 rounded-xl bg-white border-2 border-amber-200 text-2xl shadow-sm hover:scale-110 transition" data-emoji="🐰">🐰</button>
-                    <button onclick="selectMascot('🐶', 'Pudding')" class="mascot-btn w-11 h-11 rounded-xl bg-white border-2 border-amber-200 text-2xl shadow-sm hover:scale-110 transition" data-emoji="🐶">🐶</button>
-                    <button onclick="selectMascot('🐼', 'Oreo')" class="mascot-btn w-11 h-11 rounded-xl bg-white border-2 border-amber-200 text-2xl shadow-sm hover:scale-110 transition" data-emoji="🐼">🐼</button>
-                    <button onclick="selectMascot('🦊', 'Kiko')" class="mascot-btn w-11 h-11 rounded-xl bg-white border-2 border-amber-200 text-2xl shadow-sm hover:scale-110 transition" data-emoji="🦊">🦊</button>
+            <!-- Studio & Kustomisasi Maskot Lucu -->
+            <div class="bg-gradient-to-r from-pink-50 via-amber-50 to-sky-50 rounded-2xl p-3.5 border-2 border-pink-200/80 max-w-lg mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="text-center sm:text-left">
+                    <span class="text-xs font-extrabold text-pink-700 block" data-i18n="mascotTitle">✨ Studio Maskot Lucu</span>
+                    <p class="text-[11px] text-stone-600 mt-0.5" data-i18n="mascotStudioHomeDesc">Pilih 12 hewan kawaii, ganti warna bulu, & pasang aksesoris!</p>
                 </div>
+                <button onclick="openMascotStudio()" class="btn-3d shrink-0 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-400 hover:from-pink-600 hover:to-rose-500 text-white text-xs font-extrabold border-2 border-pink-600 shadow flex items-center gap-1.5 transition">
+                    🎀 <span data-i18n="btnOpenMascotStudio">Atur Maskotku</span>
+                </button>
             </div>
         </section>
 
@@ -778,7 +784,7 @@
             <!-- Area Maskot & Reaksi Live -->
             <div class="flex items-center justify-between bg-gradient-to-r from-pink-100/80 via-amber-100/80 to-sky-100/80 rounded-2xl px-4 py-2 border-2 border-white shadow-sm">
                 <div class="flex items-center gap-3">
-                    <div id="game-mascot" class="w-12 h-12 sm:w-14 sm:h-14 bg-white rounded-full border-2 border-pink-300 flex items-center justify-center text-3xl sm:text-4xl shadow-sm transition-transform">
+                    <div id="game-mascot" class="w-14 h-14 sm:w-16 sm:h-16 p-1 bg-white rounded-full border-2 border-pink-300 flex items-center justify-center shadow-sm transition-transform shrink-0">
                         🐱
                     </div>
                     <div>
@@ -895,8 +901,11 @@
 
                 <!-- Header Profil -->
                 <div class="flex items-center gap-3.5 mb-4">
-                    <div id="profile-modal-avatar" class="w-14 h-14 bg-amber-100 border-2 border-amber-300 rounded-2xl flex items-center justify-center text-3xl shadow-inner">
-                        🐱
+                    <div onclick="closeProfileModal(); openMascotStudio();" class="relative cursor-pointer group shrink-0" title="Ganti & Atur Maskot">
+                        <div id="profile-modal-avatar" class="w-16 h-16 p-1 bg-amber-100 border-2 border-amber-300 rounded-2xl flex items-center justify-center shadow-inner transition-transform group-hover:scale-105">
+                            🐱
+                        </div>
+                        <span class="absolute -bottom-1 -right-1 bg-pink-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full border border-white shadow">🎨</span>
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
@@ -1303,6 +1312,135 @@
         </div>
     </div>
 
+    <!-- ========================================== -->
+    <!-- MODAL STUDIO MASKOT (KUSTOMISASI KARTUN)   -->
+    <!-- ========================================== -->
+    <div id="modal-mascot-studio" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-stone-800 rounded-3xl p-4 sm:p-6 border-4 border-pink-300 dark:border-pink-600 shadow-2xl max-w-2xl w-full relative my-auto max-h-[92vh] flex flex-col">
+            <!-- Tombol Tutup -->
+            <button onclick="closeMascotStudio()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-stone-100 dark:bg-stone-700 hover:bg-rose-100 hover:text-rose-600 font-bold text-stone-500 dark:text-stone-300 flex items-center justify-center transition z-10">
+                ✖
+            </button>
+
+            <!-- Header Studio -->
+            <div class="flex items-center gap-3 mb-3 pr-8">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-400 to-amber-400 text-white flex items-center justify-center text-2xl shadow border-2 border-pink-500 shrink-0">
+                    🎀
+                </div>
+                <div>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-pink-700 dark:text-pink-300 leading-tight" data-i18n="mascotStudioTitle">
+                        Studio Maskot Lucu
+                    </h3>
+                    <p class="text-[11px] sm:text-xs text-stone-500 dark:text-stone-300" data-i18n="mascotStudioSubtitle">
+                        Pilih hewan kartun favoritmu, ubah warna bulunya, dan pasang aksesoris gemoy!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Konten Utama: Preview + Kontrol Kustomisasi -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 overflow-y-auto pr-0.5 flex-1">
+                <!-- Kolom Kiri: Preview Maskot & Nama -->
+                <div class="md:col-span-5 flex flex-col items-center justify-between bg-gradient-to-b from-amber-50 via-pink-50 to-sky-50 dark:from-stone-900 dark:via-stone-800 dark:to-stone-900 rounded-3xl p-4 border-2 border-pink-200 dark:border-stone-700">
+                    <!-- Sticker Preview Box -->
+                    <div class="relative flex flex-col items-center w-full">
+                        <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-full bg-white/95 dark:bg-stone-800/90 border-4 border-white dark:border-pink-400/50 shadow-lg flex items-center justify-center p-2 mb-3">
+                            <div id="studio-mascot-preview" class="w-full h-full animate-bounce-cute"></div>
+                        </div>
+
+                        <!-- Uji Ekspresi Lucu -->
+                        <div class="flex items-center gap-1.5 mb-3">
+                            <button type="button" onclick="setStudioExpression('normal')" class="studio-expr-btn px-2 py-1 rounded-xl bg-white dark:bg-stone-700 border border-pink-200 dark:border-stone-600 text-sm hover:scale-110 transition" data-expr="normal" title="Normal">😊</button>
+                            <button type="button" onclick="setStudioExpression('happy')" class="studio-expr-btn px-2 py-1 rounded-xl bg-white dark:bg-stone-700 border border-pink-200 dark:border-stone-600 text-sm hover:scale-110 transition" data-expr="happy" title="Senang">😄</button>
+                            <button type="button" onclick="setStudioExpression('excited')" class="studio-expr-btn px-2 py-1 rounded-xl bg-white dark:bg-stone-700 border border-pink-200 dark:border-stone-600 text-sm hover:scale-110 transition" data-expr="excited" title="Semangat">🤩</button>
+                            <button type="button" onclick="setStudioExpression('oops')" class="studio-expr-btn px-2 py-1 rounded-xl bg-white dark:bg-stone-700 border border-pink-200 dark:border-stone-600 text-sm hover:scale-110 transition" data-expr="oops" title="Kaget">🙈</button>
+                            <button type="button" onclick="setStudioExpression('sleepy')" class="studio-expr-btn px-2 py-1 rounded-xl bg-white dark:bg-stone-700 border border-pink-200 dark:border-stone-600 text-sm hover:scale-110 transition" data-expr="sleepy" title="Ngantuk">😴</button>
+                        </div>
+                    </div>
+
+                    <!-- Nama Maskot + Tombol Acak -->
+                    <div class="w-full space-y-2">
+                        <div>
+                            <label class="block text-[11px] font-bold text-stone-600 dark:text-stone-300 mb-1" data-i18n="mascotNameLabel">Nama Maskotmu:</label>
+                            <input type="text" id="studio-mascot-name" maxlength="14" placeholder="Mochi" class="w-full text-center font-bold text-sm py-2 px-3 rounded-xl border-2 border-pink-200 dark:border-stone-600 bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-100 focus:outline-none focus:border-pink-400">
+                        </div>
+                        <button type="button" onclick="randomizeMascotDraft()" class="btn-3d w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold text-xs border-2 border-amber-500 shadow-sm flex items-center justify-center gap-1.5 transition">
+                            🎲 <span data-i18n="btnRandomMascot">Acak Lucu!</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Tab Pilihan Hewan, Warna, Aksesoris -->
+                <div class="md:col-span-7 flex flex-col">
+                    <!-- Tab Header -->
+                    <div class="grid grid-cols-3 gap-1.5 bg-stone-100 dark:bg-stone-900 p-1 rounded-2xl mb-3">
+                        <button type="button" onclick="switchStudioTab('animal')" id="studio-tab-btn-animal" class="py-2 rounded-xl text-xs font-extrabold bg-pink-500 text-white shadow-sm transition">
+                            🐾 <span data-i18n="studioTabAnimal">Hewan</span>
+                        </button>
+                        <button type="button" onclick="switchStudioTab('color')" id="studio-tab-btn-color" class="py-2 rounded-xl text-xs font-extrabold text-stone-600 dark:text-stone-300 hover:bg-white/70 transition">
+                            🎨 <span data-i18n="studioTabColor">Warna</span>
+                        </button>
+                        <button type="button" onclick="switchStudioTab('acc')" id="studio-tab-btn-acc" class="py-2 rounded-xl text-xs font-extrabold text-stone-600 dark:text-stone-300 hover:bg-white/70 transition">
+                            🎀 <span data-i18n="studioTabAcc">Aksesoris</span>
+                        </button>
+                    </div>
+
+                    <!-- Tab 1: Pilihan Hewan (12 Hewan Kawaii) -->
+                    <div id="studio-tab-animal" class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-72 overflow-y-auto p-1">
+                        <!-- Diisi via JS -->
+                    </div>
+
+                    <!-- Tab 2: Pilihan Warna Bulu + Custom Color Picker -->
+                    <div id="studio-tab-color" class="hidden space-y-3 max-h-72 overflow-y-auto p-1">
+                        <div>
+                            <span class="block text-[11px] font-bold text-stone-500 dark:text-stone-300 mb-2" data-i18n="studioColorPresets">Pilih Warna Pastel Lucu:</span>
+                            <div id="studio-color-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2">
+                                <!-- Diisi via JS -->
+                            </div>
+                        </div>
+                        <div class="bg-amber-50 dark:bg-stone-900/70 p-3 rounded-2xl border border-amber-200 dark:border-stone-700 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="text-xs font-bold text-stone-700 dark:text-stone-200" data-i18n="studioCustomColor">Warna Bebas (Custom)</div>
+                                <div class="text-[10px] text-stone-500 dark:text-stone-400" data-i18n="studioCustomColorDesc">Atur warna sesuka hatimu!</div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <input type="color" id="studio-custom-color" value="#FFB870" oninput="setStudioColor(this.value)" class="w-10 h-10 rounded-xl cursor-pointer border-2 border-white shadow bg-transparent">
+                                <button type="button" onclick="resetStudioAnimalColor()" class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-white dark:bg-stone-700 border border-stone-200 dark:border-stone-600 text-stone-600 dark:text-stone-200 hover:bg-stone-100 transition" data-i18n="btnResetColor">
+                                    Asli
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Aksesoris (Kepala, Wajah, Leher/Pegangan) -->
+                    <div id="studio-tab-acc" class="hidden space-y-3 max-h-72 overflow-y-auto p-1">
+                        <div>
+                            <span class="block text-[11px] font-bold text-pink-600 dark:text-pink-300 mb-1.5" data-i18n="studioAccHat">👑 Aksesoris Kepala:</span>
+                            <div id="studio-hat-grid" class="grid grid-cols-4 gap-1.5"></div>
+                        </div>
+                        <div>
+                            <span class="block text-[11px] font-bold text-sky-600 dark:text-sky-300 mb-1.5" data-i18n="studioAccFace">👓 Aksesoris Wajah:</span>
+                            <div id="studio-face-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-1.5"></div>
+                        </div>
+                        <div>
+                            <span class="block text-[11px] font-bold text-amber-600 dark:text-amber-300 mb-1.5" data-i18n="studioAccExtra">💖 Leher & Pegangan:</span>
+                            <div id="studio-extra-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-1.5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Aksi Simpan -->
+            <div class="flex items-center gap-2.5 pt-3 mt-3 border-t border-stone-200 dark:border-stone-700">
+                <button type="button" onclick="closeMascotStudio()" class="btn-3d px-4 py-2.5 rounded-2xl bg-stone-100 dark:bg-stone-700 hover:bg-stone-200 text-stone-700 dark:text-stone-200 font-bold text-xs transition" data-i18n="feedbackBtnCancel">
+                    Batal
+                </button>
+                <button type="button" onclick="saveMascotFromStudio()" class="btn-3d flex-1 py-2.5 px-5 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 hover:brightness-105 text-white font-extrabold text-sm border-2 border-pink-600 shadow-lg flex items-center justify-center gap-2 transition">
+                    💾 <span data-i18n="btnSaveMascot">Simpan & Pakai Maskot Ini!</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- FOOTER -->
     <footer class="text-center p-3 text-xs text-stone-400 font-medium flex flex-wrap items-center justify-center gap-1.5">
         <span>Dibuat dengan 💖 untuk melatih kelincahan jari & jempolmu • TypePaws •</span>
@@ -1432,7 +1570,27 @@
                 feedbackCategoryLabel: "Kategori Masukan:",
                 feedbackMessageLabel: "Detail Pesan / Masukan (Wajib):",
                 feedbackBtnSubmit: "🚀 Kirim Masukan",
-                feedbackBtnCancel: "Batal"
+                feedbackBtnCancel: "Batal",
+
+                // Studio Maskot
+                btnEditMascotShort: "Atur",
+                mascotStudioHomeDesc: "Pilih 12 hewan kawaii, ganti warna bulu, & pasang aksesoris!",
+                btnOpenMascotStudio: "Atur Maskotku",
+                mascotStudioTitle: "Studio Maskot Lucu",
+                mascotStudioSubtitle: "Pilih hewan kartun favoritmu, ubah warna bulunya, dan pasang aksesoris gemoy!",
+                mascotNameLabel: "Nama Maskotmu:",
+                btnRandomMascot: "Acak Lucu!",
+                studioTabAnimal: "Hewan",
+                studioTabColor: "Warna",
+                studioTabAcc: "Aksesoris",
+                studioColorPresets: "Pilih Warna Pastel Lucu:",
+                studioCustomColor: "Warna Bebas (Custom)",
+                studioCustomColorDesc: "Atur warna sesuka hatimu!",
+                btnResetColor: "Asli",
+                studioAccHat: "👑 Aksesoris Kepala:",
+                studioAccFace: "👓 Aksesoris Wajah:",
+                studioAccExtra: "💖 Leher & Pegangan:",
+                btnSaveMascot: "Simpan & Pakai Maskot Ini!"
             },
             en: {
                 navSubtitle: "Type Fast & Have Fun!",
@@ -1549,7 +1707,27 @@
                 feedbackCategoryLabel: "Feedback Category:",
                 feedbackMessageLabel: "Message Details (Required):",
                 feedbackBtnSubmit: "🚀 Send Feedback",
-                feedbackBtnCancel: "Cancel"
+                feedbackBtnCancel: "Cancel",
+
+                // Mascot Studio
+                btnEditMascotShort: "Edit",
+                mascotStudioHomeDesc: "Pick from 12 kawaii animals, customize fur colors, & cute accessories!",
+                btnOpenMascotStudio: "Customize Mascot",
+                mascotStudioTitle: "Cute Mascot Studio",
+                mascotStudioSubtitle: "Choose your favorite cartoon pet, pick custom colors, and add cute accessories!",
+                mascotNameLabel: "Mascot Name:",
+                btnRandomMascot: "Random Cute!",
+                studioTabAnimal: "Animal",
+                studioTabColor: "Color",
+                studioTabAcc: "Accessories",
+                studioColorPresets: "Choose Pastel Colors:",
+                studioCustomColor: "Custom Color",
+                studioCustomColorDesc: "Pick any color you love!",
+                btnResetColor: "Default",
+                studioAccHat: "👑 Headwear:",
+                studioAccFace: "👓 Facewear:",
+                studioAccExtra: "💖 Neck & Props:",
+                btnSaveMascot: "Save & Use This Mascot!"
             }
         };
 
@@ -1644,6 +1822,13 @@
                 name: "Mochi",
                 mascotEmoji: "🐱",
                 mascotName: "Mochi",
+                mascotConfig: {
+                    animal: "cat",
+                    color: "#FFB870",
+                    hat: "none",
+                    face: "none",
+                    extra: "floatinghearts"
+                },
                 totalGames: 0,
                 bestWpm: 0,
                 avgAccuracy: 0,
@@ -2113,26 +2298,306 @@
             document.getElementById('btn-sound').innerText = state.soundEnabled ? '🔊' : '🔇';
         }
 
-        function selectMascot(emoji, name) {
-            state.profile.mascotEmoji = emoji;
-            state.profile.mascotName = name;
+        // --- 8B. STUDIO MASKOT KARTUN KAWAII ---
+        let studioDraft = null;
+        let studioPreviewExpr = 'normal';
+        let studioActiveTab = 'animal';
+
+        function getMascotConfig() {
+            if (!window.TypePawsMascot) {
+                return { animal: 'cat', color: '#FFB870', hat: 'none', face: 'none', extra: 'floatinghearts' };
+            }
+            if (!state.profile.mascotConfig) {
+                // Migrasi otomatis dari emoji lama jika pengguna lama belum punya mascotConfig
+                const emojiMap = { '🐱': 'cat', '🐰': 'bunny', '🐶': 'dog', '🐼': 'panda', '🦊': 'fox' };
+                const animalId = emojiMap[state.profile.mascotEmoji] || 'cat';
+                const meta = TypePawsMascot.getAnimalMeta(animalId);
+                state.profile.mascotConfig = {
+                    animal: animalId,
+                    color: meta.defaultColor,
+                    hat: 'none',
+                    face: 'none',
+                    extra: 'floatinghearts'
+                };
+            }
+            state.profile.mascotConfig = TypePawsMascot.normalizeConfig(state.profile.mascotConfig);
+            return state.profile.mascotConfig;
+        }
+
+        function renderCurrentMascot(expression = 'normal', className = 'w-full h-full') {
+            if (window.TypePawsMascot) {
+                return TypePawsMascot.renderSVG(getMascotConfig(), { expression, className });
+            }
+            return state.profile.mascotEmoji || '🐱';
+        }
+
+        function getEncodedMascotForRace() {
+            if (window.TypePawsMascot) {
+                return TypePawsMascot.encodeMascotString(getMascotConfig());
+            }
+            return state.profile.mascotEmoji || '🐱';
+        }
+
+        let lastGameMascotExpr = 'normal';
+        function setGameMascotExpression(expr) {
+            const mascotEl = document.getElementById('game-mascot');
+            if (!mascotEl) return;
+            if (lastGameMascotExpr === expr && mascotEl.querySelector('svg')) return;
+            lastGameMascotExpr = expr;
+            mascotEl.innerHTML = renderCurrentMascot(expr, 'w-full h-full');
+        }
+
+        function openMascotStudio() {
+            studioDraft = { ...getMascotConfig() };
+            studioPreviewExpr = 'happy';
+            const nameInput = document.getElementById('studio-mascot-name');
+            if (nameInput) nameInput.value = state.profile.mascotName || 'Mochi';
+
+            switchStudioTab(studioActiveTab || 'animal');
+            renderStudioControls();
+            updateStudioPreview();
+            document.getElementById('modal-mascot-studio').classList.remove('hidden');
+            playSound('key');
+        }
+
+        function closeMascotStudio() {
+            document.getElementById('modal-mascot-studio').classList.add('hidden');
+        }
+
+        function switchStudioTab(tab) {
+            studioActiveTab = tab;
+            ['animal', 'color', 'acc'].forEach(t => {
+                const panel = document.getElementById(`studio-tab-${t}`);
+                const btn = document.getElementById(`studio-tab-btn-${t}`);
+                if (!panel || !btn) return;
+                if (t === tab) {
+                    panel.classList.remove('hidden');
+                    btn.className = "py-2 rounded-xl text-xs font-extrabold bg-pink-500 text-white shadow-sm transition";
+                } else {
+                    panel.classList.add('hidden');
+                    btn.className = "py-2 rounded-xl text-xs font-extrabold text-stone-600 dark:text-stone-300 hover:bg-white/70 dark:hover:bg-stone-800 transition";
+                }
+            });
+        }
+
+        function setStudioExpression(expr) {
+            studioPreviewExpr = expr;
+            updateStudioPreview();
+            playSound('key');
+        }
+
+        function setStudioAnimal(animalId) {
+            if (!studioDraft || !window.TypePawsMascot) return;
+            const prevMeta = TypePawsMascot.getAnimalMeta(studioDraft.animal);
+            const nextMeta = TypePawsMascot.getAnimalMeta(animalId);
+            studioDraft.animal = animalId;
+            // Jika warna sebelumnya masih warna asli hewan sebelumnya, otomatis ubah ke warna asli hewan baru agar serasi
+            if (!studioDraft.color || studioDraft.color.toLowerCase() === prevMeta.defaultColor.toLowerCase()) {
+                studioDraft.color = nextMeta.defaultColor;
+            }
+            const nameInput = document.getElementById('studio-mascot-name');
+            if (nameInput && (!nameInput.value.trim() || nameInput.value.trim() === prevMeta.defaultName)) {
+                nameInput.value = nextMeta.defaultName;
+            }
+            renderStudioControls();
+            updateStudioPreview();
+            playSound('key');
+        }
+
+        function setStudioColor(hex) {
+            if (!studioDraft) return;
+            studioDraft.color = hex;
+            renderStudioColorGrid();
+            updateStudioPreview();
+        }
+
+        function resetStudioAnimalColor() {
+            if (!studioDraft || !window.TypePawsMascot) return;
+            const meta = TypePawsMascot.getAnimalMeta(studioDraft.animal);
+            studioDraft.color = meta.defaultColor;
+            renderStudioColorGrid();
+            updateStudioPreview();
+            playSound('key');
+        }
+
+        function setStudioAccessory(type, id) {
+            if (!studioDraft) return;
+            studioDraft[type] = id;
+            renderStudioAccGrids();
+            updateStudioPreview();
+            playSound('key');
+        }
+
+        function randomizeMascotDraft() {
+            if (!window.TypePawsMascot) return;
+            const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+            const animal = pick(TypePawsMascot.ANIMALS);
+            const useCustomPalette = Math.random() > 0.35;
+            const color = useCustomPalette ? pick(TypePawsMascot.COLORS).hex : animal.defaultColor;
+            const hat = pick(TypePawsMascot.HATS).id;
+            const face = Math.random() > 0.45 ? 'none' : pick(TypePawsMascot.FACES).id;
+            const extra = pick(TypePawsMascot.EXTRAS).id;
+
+            studioDraft = { animal: animal.id, color, hat, face, extra };
+            studioPreviewExpr = 'excited';
+            const nameInput = document.getElementById('studio-mascot-name');
+            if (nameInput) nameInput.value = animal.defaultName;
+
+            renderStudioControls();
+            updateStudioPreview();
+            playSound('win');
+        }
+
+        function updateStudioPreview() {
+            const previewEl = document.getElementById('studio-mascot-preview');
+            if (previewEl && window.TypePawsMascot && studioDraft) {
+                previewEl.innerHTML = TypePawsMascot.renderSVG(studioDraft, {
+                    expression: studioPreviewExpr,
+                    className: 'w-full h-full'
+                });
+            }
+            const colorPicker = document.getElementById('studio-custom-color');
+            if (colorPicker && studioDraft && /^#[0-9a-fA-F]{6}$/.test(studioDraft.color)) {
+                colorPicker.value = studioDraft.color;
+            }
+            document.querySelectorAll('.studio-expr-btn').forEach(btn => {
+                if (btn.dataset.expr === studioPreviewExpr) {
+                    btn.classList.add('ring-2', 'ring-pink-400', 'bg-pink-100', 'scale-110');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-pink-400', 'bg-pink-100', 'scale-110');
+                }
+            });
+        }
+
+        function renderStudioControls() {
+            renderStudioAnimalGrid();
+            renderStudioColorGrid();
+            renderStudioAccGrids();
+        }
+
+        function renderStudioAnimalGrid() {
+            const grid = document.getElementById('studio-tab-animal');
+            if (!grid || !window.TypePawsMascot || !studioDraft) return;
+            grid.innerHTML = '';
+            const isEn = state.lang === 'en';
+            TypePawsMascot.ANIMALS.forEach(a => {
+                const isSelected = studioDraft.animal === a.id;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => setStudioAnimal(a.id);
+                btn.className = `flex flex-col items-center p-2 rounded-2xl border-2 transition cursor-pointer ${
+                    isSelected
+                        ? 'bg-pink-50 dark:bg-pink-900/40 border-pink-400 ring-2 ring-pink-300 scale-[1.03]'
+                        : 'bg-white dark:bg-stone-900 border-stone-200 dark:border-stone-700 hover:border-pink-300 hover:bg-amber-50/50'
+                }`;
+                const miniSvg = TypePawsMascot.renderSVG(
+                    { animal: a.id, color: a.defaultColor, hat: 'none', face: 'none', extra: 'none' },
+                    { expression: 'happy', className: 'w-12 h-12' }
+                );
+                btn.innerHTML = `
+                    <div class="mb-0.5">${miniSvg}</div>
+                    <span class="text-[11px] font-bold text-stone-700 dark:text-stone-200 leading-tight">${isEn ? a.nameEn : a.nameId}</span>
+                `;
+                grid.appendChild(btn);
+            });
+        }
+
+        function renderStudioColorGrid() {
+            const grid = document.getElementById('studio-color-grid');
+            if (!grid || !window.TypePawsMascot || !studioDraft) return;
+            grid.innerHTML = '';
+            const isEn = state.lang === 'en';
+            TypePawsMascot.COLORS.forEach(col => {
+                const isSelected = studioDraft.color.toLowerCase() === col.hex.toLowerCase();
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => { setStudioColor(col.hex); playSound('key'); };
+                btn.title = isEn ? col.nameEn : col.nameId;
+                btn.className = `flex flex-col items-center gap-1 p-1.5 rounded-2xl border-2 transition cursor-pointer ${
+                    isSelected
+                        ? 'border-pink-500 bg-pink-50 dark:bg-pink-900/40 ring-2 ring-pink-300 scale-105'
+                        : 'border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 hover:border-pink-300'
+                }`;
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-full border-2 border-stone-700/20 shadow-inner block" style="background-color: ${col.hex};"></span>
+                    <span class="text-[9px] font-bold text-stone-600 dark:text-stone-300 line-clamp-1">${(isEn ? col.nameEn : col.nameId).split(' ')[0]}</span>
+                `;
+                grid.appendChild(btn);
+            });
+        }
+
+        function renderStudioAccGrids() {
+            if (!window.TypePawsMascot || !studioDraft) return;
+            const isEn = state.lang === 'en';
+            const buildRow = (containerId, list, key) => {
+                const el = document.getElementById(containerId);
+                if (!el) return;
+                el.innerHTML = '';
+                list.forEach(item => {
+                    const isSelected = studioDraft[key] === item.id;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.onclick = () => setStudioAccessory(key, item.id);
+                    btn.className = `flex flex-col items-center justify-center p-2 rounded-xl border-2 transition cursor-pointer ${
+                        isSelected
+                            ? 'bg-pink-50 dark:bg-pink-900/40 border-pink-400 ring-2 ring-pink-300 text-pink-700 dark:text-pink-200'
+                            : 'bg-white dark:bg-stone-900 border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300 hover:border-pink-300'
+                    }`;
+                    btn.innerHTML = `
+                        <span class="text-lg leading-none mb-1">${item.icon}</span>
+                        <span class="text-[10px] font-bold leading-tight text-center">${isEn ? item.nameEn : item.nameId}</span>
+                    `;
+                    el.appendChild(btn);
+                });
+            };
+            buildRow('studio-hat-grid', TypePawsMascot.HATS, 'hat');
+            buildRow('studio-face-grid', TypePawsMascot.FACES, 'face');
+            buildRow('studio-extra-grid', TypePawsMascot.EXTRAS, 'extra');
+        }
+
+        function saveMascotFromStudio() {
+            if (!studioDraft || !window.TypePawsMascot) return;
+            const cleanConfig = TypePawsMascot.normalizeConfig(studioDraft);
+            const meta = TypePawsMascot.getAnimalMeta(cleanConfig.animal);
+            const nameInput = document.getElementById('studio-mascot-name');
+            const newName = (nameInput && nameInput.value.trim()) ? nameInput.value.trim().slice(0, 14) : meta.defaultName;
+
+            state.profile.mascotConfig = cleanConfig;
+            state.profile.mascotEmoji = meta.emoji;
+            state.profile.mascotName = newName;
             saveProfile();
 
             const dict = I18N[state.lang] || I18N.id;
-            document.getElementById('home-mascot').innerText = emoji;
+            const speechEl = document.getElementById('home-mascot-speech');
+            if (speechEl) speechEl.innerText = dict.homeGreeting.replace('{name}', newName);
+
+            updateHomeUI();
+            if (!document.getElementById('screen-game').classList.contains('hidden')) {
+                lastGameMascotExpr = '';
+                setGameMascotExpression('happy');
+            }
+
+            playSound('win');
+            if (typeof confetti === 'function') confetti({ particleCount: 55, spread: 60, origin: { y: 0.6 } });
+            closeMascotStudio();
+        }
+
+        function selectMascot(emoji, name) {
+            state.profile.mascotEmoji = emoji;
+            state.profile.mascotName = name;
+            const emojiMap = { '🐱': 'cat', '🐰': 'bunny', '🐶': 'dog', '🐼': 'panda', '🦊': 'fox' };
+            if (window.TypePawsMascot && emojiMap[emoji]) {
+                const meta = TypePawsMascot.getAnimalMeta(emojiMap[emoji]);
+                state.profile.mascotConfig = {
+                    ...getMascotConfig(),
+                    animal: meta.id,
+                    color: meta.defaultColor
+                };
+            }
+            saveProfile();
+            const dict = I18N[state.lang] || I18N.id;
             document.getElementById('home-mascot-speech').innerText = dict.homeGreeting.replace('{name}', name);
-            document.getElementById('nav-profile-avatar').innerText = emoji;
-
-            document.querySelectorAll('.mascot-btn').forEach(btn => {
-                if (btn.dataset.emoji === emoji) {
-                    btn.classList.add('border-pink-400', 'bg-pink-50');
-                    btn.classList.remove('border-amber-200');
-                } else {
-                    btn.classList.remove('border-pink-400', 'bg-pink-50');
-                    btn.classList.add('border-amber-200');
-                }
-            });
-
+            updateHomeUI();
             playSound('key');
         }
 
@@ -2145,7 +2610,12 @@
             if (!p.unlockedLevel[lang]) p.unlockedLevel[lang] = { kb: 1, hp: 1 };
             if (!p.highScoreWords[lang]) p.highScoreWords[lang] = { kb: 0, hp: 0 };
 
-            document.getElementById('home-mascot').innerText = p.mascotEmoji;
+            const homeMascotEl = document.getElementById('home-mascot');
+            if (homeMascotEl) homeMascotEl.innerHTML = renderCurrentMascot('happy', 'w-full h-full');
+            const dict = I18N[lang] || I18N.id;
+            const speechEl = document.getElementById('home-mascot-speech');
+            if (speechEl) speechEl.innerText = dict.homeGreeting.replace('{name}', p.mascotName || 'Mochi');
+
             document.getElementById('home-progress-text').innerText = `${lang === 'en' ? 'Progress' : 'Progres'}: Level ${p.unlockedLevel[lang][mode]} / 100`;
             document.getElementById('home-highscore-text').innerText = `${lang === 'en' ? 'Record' : 'Rekor'}: ${p.highScoreWords[lang][mode]} ${lang === 'en' ? 'Words' : 'Kata'}`;
             
@@ -2164,9 +2634,11 @@
 
         function updateProfileUI() {
             const p = state.profile;
-            document.getElementById('nav-profile-avatar').innerText = p.mascotEmoji;
+            const navAvatar = document.getElementById('nav-profile-avatar');
+            if (navAvatar) navAvatar.innerHTML = renderCurrentMascot('happy', 'w-6 h-6');
             document.getElementById('nav-profile-name').innerText = p.name;
-            document.getElementById('profile-modal-avatar').innerText = p.mascotEmoji;
+            const modalAvatar = document.getElementById('profile-modal-avatar');
+            if (modalAvatar) modalAvatar.innerHTML = renderCurrentMascot('happy', 'w-full h-full');
             document.getElementById('profile-name-input').value = p.name;
 
             // Hitung Level Pemain (setiap 3 games / 500 XP naik level)
@@ -2628,7 +3100,7 @@
             const hostPlayer = {
                 id: myPlayerId,
                 name: (state.profile.name || 'Pemain 1').slice(0, 16),
-                mascot: state.profile.mascotEmoji || '🐱',
+                mascot: getEncodedMascotForRace(),
                 progress: 0,
                 wpm: 0,
                 accuracy: 100,
@@ -2686,7 +3158,7 @@
                     body: JSON.stringify({
                         action: 'create',
                         playerName: state.profile.name,
-                        mascot: state.profile.mascotEmoji,
+                        mascot: getEncodedMascotForRace(),
                         lang: lang
                     })
                 });
@@ -2724,7 +3196,7 @@
             const myPlayerData = {
                 id: myPlayerId,
                 name: (state.profile.name || 'Pemain').slice(0, 16),
-                mascot: state.profile.mascotEmoji || '🐰',
+                mascot: getEncodedMascotForRace(),
                 progress: 0,
                 wpm: 0,
                 accuracy: 100,
@@ -2784,7 +3256,7 @@
                         action: 'join',
                         code: code,
                         playerName: state.profile.name,
-                        mascot: state.profile.mascotEmoji
+                        mascot: getEncodedMascotForRace()
                     })
                 });
 
@@ -2910,6 +3382,9 @@
                 else if (p.finishRank === 3) badgeHtml = '<span class="bg-amber-700 text-white text-[10px] font-black px-1.5 py-0.5 rounded-full shadow">🥉 3rd</span>';
                 else if (p.finishRank) badgeHtml = `<span class="bg-stone-200 text-stone-700 text-[10px] font-bold px-1.5 py-0.5 rounded-full">${p.finishRank}th</span>`;
 
+                const raceAvatarHtml = window.TypePawsMascot
+                    ? TypePawsMascot.renderAny(p.mascot, { expression: p.isFinished ? 'excited' : (p.progress > 0 ? 'happy' : 'normal'), className: 'w-9 h-9' })
+                    : (p.mascot || '🐱');
                 avatar.innerHTML = `
                     <div class="flex flex-col items-center">
                         <div class="flex items-center gap-1">
@@ -2917,7 +3392,7 @@
                             <span class="text-[10px] text-stone-500 font-bold">(${p.wpm}WPM)</span>
                             ${badgeHtml}
                         </div>
-                        <span class="text-2xl filter drop-shadow-sm transition-transform ${p.progress > 0 && !p.isFinished ? 'animate-bounce' : ''}">${p.mascot}</span>
+                        <span class="inline-flex items-center justify-center w-9 h-9 text-2xl filter drop-shadow-sm transition-transform ${p.progress > 0 && !p.isFinished ? 'animate-bounce' : ''}">${raceAvatarHtml}</span>
                     </div>
                 `;
                 lane.appendChild(avatar);
@@ -3226,10 +3701,14 @@
             sorted.forEach((p, idx) => {
                 const item = document.createElement('div');
                 item.className = "flex justify-between items-center p-3 rounded-2xl bg-amber-50 dark:bg-stone-800 border border-amber-200 dark:border-stone-700";
+                const podiumMascotHtml = window.TypePawsMascot
+                    ? TypePawsMascot.renderAny(p.mascot, { expression: idx === 0 ? 'excited' : 'happy', className: 'w-8 h-8' })
+                    : (p.mascot || '🐱');
                 item.innerHTML = `
                     <div class="flex items-center gap-2">
                         <span class="text-xl">${idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : '🐾'}</span>
-                        <span class="font-bold text-stone-800 dark:text-stone-100 text-sm">${p.name} ${p.mascot || '🐱'}</span>
+                        <span class="inline-flex items-center justify-center w-8 h-8 shrink-0">${podiumMascotHtml}</span>
+                        <span class="font-bold text-stone-800 dark:text-stone-100 text-sm">${p.name}</span>
                     </div>
                     <div class="flex items-center gap-3">
                         <span class="text-xs font-black text-pink-600 dark:text-pink-400">${p.wpm || 0} WPM</span>
@@ -3627,7 +4106,8 @@
             document.getElementById('game-progress-bar').style.width = '0%';
             document.getElementById('combo-badge').classList.add('hidden');
             document.getElementById('typing-card').classList.remove('on-fire-mode');
-            document.getElementById('game-mascot').innerText = state.profile.mascotEmoji;
+            lastGameMascotExpr = '';
+            setGameMascotExpression('normal');
             document.getElementById('mascot-speech').innerText = state.lang === 'en' ? "Type the first key to start! Let's go!" : "Ketik huruf pertama untuk mulai! Semangat! 💪";
         }
 
@@ -3767,6 +4247,7 @@
                 mascotEl.classList.remove('animate-shake-oops');
                 void mascotEl.offsetWidth;
                 mascotEl.classList.add('animate-bounce-cute');
+                setGameMascotExpression(state.comboStreak >= 15 ? 'excited' : 'happy');
 
                 if (state.comboStreak >= 15) {
                     document.getElementById('typing-card').classList.add('on-fire-mode');
@@ -3794,6 +4275,7 @@
                 mascotEl.classList.remove('animate-bounce-cute');
                 void mascotEl.offsetWidth;
                 mascotEl.classList.add('animate-shake-oops');
+                setGameMascotExpression('oops');
 
                 const targetDisplay = expectedChar === ' ' ? 'SPACE' : `"${expectedChar}"`;
                 speechEl.innerText = state.lang === 'en' ? `Oops! Press key ${targetDisplay}! 🙈` : `Ups! Tekan tombol ${targetDisplay} ya! 🙈`;

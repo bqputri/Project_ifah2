@@ -1,11 +1,12 @@
 // TypePaws Service Worker (PWA)
-const CACHE_NAME = 'typepaws-cache-v1';
+const CACHE_NAME = 'typepaws-cache-v2';
 
 // Daftar aset inti yang di-cache untuk offline fallback
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/levels.js',
+  '/mascot.js',
   '/manifest.json',
   '/icons/icon-192x192.png',
   '/icons/icon-512x512.png',
