@@ -518,7 +518,7 @@
             <div class="bg-gradient-to-r from-pink-50 via-amber-50 to-sky-50 rounded-2xl p-3.5 border-2 border-pink-200/80 max-w-lg mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div class="text-center sm:text-left">
                     <span class="text-xs font-extrabold text-pink-700 block" data-i18n="mascotTitle">✨ Studio Maskot Lucu</span>
-                    <p class="text-[11px] text-stone-600 mt-0.5" data-i18n="mascotStudioHomeDesc">Pilih 12 hewan kawaii, ganti warna bulu, & pasang aksesoris!</p>
+                    <p class="text-[11px] text-stone-600 mt-0.5" data-i18n="mascotStudioHomeDesc">Pilih 24 hewan kawaii, aksesoris gemoy, ekspresi & gaya pose lucu!</p>
                 </div>
                 <button onclick="openMascotStudio()" class="btn-3d shrink-0 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-400 hover:from-pink-600 hover:to-rose-500 text-white text-xs font-extrabold border-2 border-pink-600 shadow flex items-center gap-1.5 transition">
                     🎀 <span data-i18n="btnOpenMascotStudio">Atur Maskotku</span>
@@ -1332,7 +1332,7 @@
                         Studio Maskot Lucu
                     </h3>
                     <p class="text-[11px] sm:text-xs text-stone-500 dark:text-stone-300" data-i18n="mascotStudioSubtitle">
-                        Pilih hewan kartun favoritmu, ubah warna bulunya, dan pasang aksesoris gemoy!
+                        Pilih 24 hewan kartun lucu, pasang aksesoris gemoy, atur ekspresi & gaya posenya!
                     </p>
                 </div>
             </div>
@@ -1346,14 +1346,8 @@
                         <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-full bg-white/95 dark:bg-stone-800/90 border-4 border-white dark:border-pink-400/50 shadow-lg flex items-center justify-center p-2 mb-3">
                             <div id="studio-mascot-preview" class="w-full h-full animate-bounce-cute"></div>
                         </div>
-
-                        <!-- Uji Ekspresi Lucu -->
-                        <div class="flex items-center gap-1.5 mb-3">
-                            <button type="button" onclick="setStudioExpression('normal')" class="studio-expr-btn px-2 py-1 rounded-xl bg-white dark:bg-stone-700 border border-pink-200 dark:border-stone-600 text-sm hover:scale-110 transition" data-expr="normal" title="Normal">😊</button>
-                            <button type="button" onclick="setStudioExpression('happy')" class="studio-expr-btn px-2 py-1 rounded-xl bg-white dark:bg-stone-700 border border-pink-200 dark:border-stone-600 text-sm hover:scale-110 transition" data-expr="happy" title="Senang">😄</button>
-                            <button type="button" onclick="setStudioExpression('excited')" class="studio-expr-btn px-2 py-1 rounded-xl bg-white dark:bg-stone-700 border border-pink-200 dark:border-stone-600 text-sm hover:scale-110 transition" data-expr="excited" title="Semangat">🤩</button>
-                            <button type="button" onclick="setStudioExpression('oops')" class="studio-expr-btn px-2 py-1 rounded-xl bg-white dark:bg-stone-700 border border-pink-200 dark:border-stone-600 text-sm hover:scale-110 transition" data-expr="oops" title="Kaget">🙈</button>
-                            <button type="button" onclick="setStudioExpression('sleepy')" class="studio-expr-btn px-2 py-1 rounded-xl bg-white dark:bg-stone-700 border border-pink-200 dark:border-stone-600 text-sm hover:scale-110 transition" data-expr="sleepy" title="Ngantuk">😴</button>
+                        <div id="studio-mascot-summary" class="text-[11px] font-bold text-pink-600 dark:text-pink-300 bg-white/80 dark:bg-stone-800 px-3 py-1 rounded-full border border-pink-200 dark:border-stone-600 mb-3 text-center">
+                            🐱 Kucing • Duduk Manis
                         </div>
                     </div>
 
@@ -1369,49 +1363,27 @@
                     </div>
                 </div>
 
-                <!-- Kolom Kanan: Tab Pilihan Hewan, Warna, Aksesoris -->
+                <!-- Kolom Kanan: Tab Pilihan Hewan, Aksesoris, Ekspresi & Pose -->
                 <div class="md:col-span-7 flex flex-col">
                     <!-- Tab Header -->
                     <div class="grid grid-cols-3 gap-1.5 bg-stone-100 dark:bg-stone-900 p-1 rounded-2xl mb-3">
                         <button type="button" onclick="switchStudioTab('animal')" id="studio-tab-btn-animal" class="py-2 rounded-xl text-xs font-extrabold bg-pink-500 text-white shadow-sm transition">
                             🐾 <span data-i18n="studioTabAnimal">Hewan</span>
                         </button>
-                        <button type="button" onclick="switchStudioTab('color')" id="studio-tab-btn-color" class="py-2 rounded-xl text-xs font-extrabold text-stone-600 dark:text-stone-300 hover:bg-white/70 transition">
-                            🎨 <span data-i18n="studioTabColor">Warna</span>
-                        </button>
                         <button type="button" onclick="switchStudioTab('acc')" id="studio-tab-btn-acc" class="py-2 rounded-xl text-xs font-extrabold text-stone-600 dark:text-stone-300 hover:bg-white/70 transition">
                             🎀 <span data-i18n="studioTabAcc">Aksesoris</span>
                         </button>
+                        <button type="button" onclick="switchStudioTab('style')" id="studio-tab-btn-style" class="py-2 rounded-xl text-xs font-extrabold text-stone-600 dark:text-stone-300 hover:bg-white/70 transition">
+                            ✨ <span data-i18n="studioTabStyle">Gaya & Wajah</span>
+                        </button>
                     </div>
 
-                    <!-- Tab 1: Pilihan Hewan (12 Hewan Kawaii) -->
+                    <!-- Tab 1: Pilihan Hewan (24 Hewan Kawaii) -->
                     <div id="studio-tab-animal" class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-72 overflow-y-auto p-1">
                         <!-- Diisi via JS -->
                     </div>
 
-                    <!-- Tab 2: Pilihan Warna Bulu + Custom Color Picker -->
-                    <div id="studio-tab-color" class="hidden space-y-3 max-h-72 overflow-y-auto p-1">
-                        <div>
-                            <span class="block text-[11px] font-bold text-stone-500 dark:text-stone-300 mb-2" data-i18n="studioColorPresets">Pilih Warna Pastel Lucu:</span>
-                            <div id="studio-color-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2">
-                                <!-- Diisi via JS -->
-                            </div>
-                        </div>
-                        <div class="bg-amber-50 dark:bg-stone-900/70 p-3 rounded-2xl border border-amber-200 dark:border-stone-700 flex items-center justify-between gap-3">
-                            <div>
-                                <div class="text-xs font-bold text-stone-700 dark:text-stone-200" data-i18n="studioCustomColor">Warna Bebas (Custom)</div>
-                                <div class="text-[10px] text-stone-500 dark:text-stone-400" data-i18n="studioCustomColorDesc">Atur warna sesuka hatimu!</div>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <input type="color" id="studio-custom-color" value="#FFB870" oninput="setStudioColor(this.value)" class="w-10 h-10 rounded-xl cursor-pointer border-2 border-white shadow bg-transparent">
-                                <button type="button" onclick="resetStudioAnimalColor()" class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-white dark:bg-stone-700 border border-stone-200 dark:border-stone-600 text-stone-600 dark:text-stone-200 hover:bg-stone-100 transition" data-i18n="btnResetColor">
-                                    Asli
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Tab 3: Aksesoris (Kepala, Wajah, Leher/Pegangan) -->
+                    <!-- Tab 2: Aksesoris Lengkap (Kepala, Wajah, Leher/Pegangan) -->
                     <div id="studio-tab-acc" class="hidden space-y-3 max-h-72 overflow-y-auto p-1">
                         <div>
                             <span class="block text-[11px] font-bold text-pink-600 dark:text-pink-300 mb-1.5" data-i18n="studioAccHat">👑 Aksesoris Kepala:</span>
@@ -1419,11 +1391,23 @@
                         </div>
                         <div>
                             <span class="block text-[11px] font-bold text-sky-600 dark:text-sky-300 mb-1.5" data-i18n="studioAccFace">👓 Aksesoris Wajah:</span>
-                            <div id="studio-face-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-1.5"></div>
+                            <div id="studio-face-grid" class="grid grid-cols-4 sm:grid-cols-5 gap-1.5"></div>
                         </div>
                         <div>
                             <span class="block text-[11px] font-bold text-amber-600 dark:text-amber-300 mb-1.5" data-i18n="studioAccExtra">💖 Leher & Pegangan:</span>
-                            <div id="studio-extra-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-1.5"></div>
+                            <div id="studio-extra-grid" class="grid grid-cols-4 gap-1.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Ekspresi (10) & Gaya Posisi / Pose (8) -->
+                    <div id="studio-tab-style" class="hidden space-y-3 max-h-72 overflow-y-auto p-1">
+                        <div>
+                            <span class="block text-[11px] font-bold text-pink-600 dark:text-pink-300 mb-1.5" data-i18n="studioExprTitle">😊 Pilih Ekspresi Wajah:</span>
+                            <div id="studio-expr-grid" class="grid grid-cols-4 sm:grid-cols-5 gap-1.5"></div>
+                        </div>
+                        <div>
+                            <span class="block text-[11px] font-bold text-emerald-600 dark:text-emerald-300 mb-1.5" data-i18n="studioPoseTitle">💃 Pilih Gaya Posisi (Pose):</span>
+                            <div id="studio-pose-grid" class="grid grid-cols-4 gap-1.5"></div>
                         </div>
                     </div>
                 </div>
@@ -1574,22 +1558,20 @@
 
                 // Studio Maskot
                 btnEditMascotShort: "Atur",
-                mascotStudioHomeDesc: "Pilih 12 hewan kawaii, ganti warna bulu, & pasang aksesoris!",
+                mascotStudioHomeDesc: "Pilih 24 hewan kawaii, aksesoris gemoy, ekspresi & gaya pose lucu!",
                 btnOpenMascotStudio: "Atur Maskotku",
                 mascotStudioTitle: "Studio Maskot Lucu",
-                mascotStudioSubtitle: "Pilih hewan kartun favoritmu, ubah warna bulunya, dan pasang aksesoris gemoy!",
+                mascotStudioSubtitle: "Pilih 24 hewan kartun lucu, pasang aksesoris gemoy, atur ekspresi & gaya posenya!",
                 mascotNameLabel: "Nama Maskotmu:",
                 btnRandomMascot: "Acak Lucu!",
                 studioTabAnimal: "Hewan",
-                studioTabColor: "Warna",
                 studioTabAcc: "Aksesoris",
-                studioColorPresets: "Pilih Warna Pastel Lucu:",
-                studioCustomColor: "Warna Bebas (Custom)",
-                studioCustomColorDesc: "Atur warna sesuka hatimu!",
-                btnResetColor: "Asli",
+                studioTabStyle: "Gaya & Wajah",
                 studioAccHat: "👑 Aksesoris Kepala:",
                 studioAccFace: "👓 Aksesoris Wajah:",
                 studioAccExtra: "💖 Leher & Pegangan:",
+                studioExprTitle: "😊 Pilih Ekspresi Wajah:",
+                studioPoseTitle: "💃 Pilih Gaya Posisi (Pose):",
                 btnSaveMascot: "Simpan & Pakai Maskot Ini!"
             },
             en: {
@@ -1711,22 +1693,20 @@
 
                 // Mascot Studio
                 btnEditMascotShort: "Edit",
-                mascotStudioHomeDesc: "Pick from 12 kawaii animals, customize fur colors, & cute accessories!",
+                mascotStudioHomeDesc: "Pick from 24 kawaii animals, cute accessories, expressions & poses!",
                 btnOpenMascotStudio: "Customize Mascot",
                 mascotStudioTitle: "Cute Mascot Studio",
-                mascotStudioSubtitle: "Choose your favorite cartoon pet, pick custom colors, and add cute accessories!",
+                mascotStudioSubtitle: "Choose from 24 cute cartoon animals, add accessories, expressions & poses!",
                 mascotNameLabel: "Mascot Name:",
                 btnRandomMascot: "Random Cute!",
                 studioTabAnimal: "Animal",
-                studioTabColor: "Color",
                 studioTabAcc: "Accessories",
-                studioColorPresets: "Choose Pastel Colors:",
-                studioCustomColor: "Custom Color",
-                studioCustomColorDesc: "Pick any color you love!",
-                btnResetColor: "Default",
+                studioTabStyle: "Style & Face",
                 studioAccHat: "👑 Headwear:",
                 studioAccFace: "👓 Facewear:",
                 studioAccExtra: "💖 Neck & Props:",
+                studioExprTitle: "😊 Choose Facial Expression:",
+                studioPoseTitle: "💃 Choose Pose Style:",
                 btnSaveMascot: "Save & Use This Mascot!"
             }
         };
@@ -1824,10 +1804,11 @@
                 mascotName: "Mochi",
                 mascotConfig: {
                     animal: "cat",
-                    color: "#FFB870",
                     hat: "none",
                     face: "none",
-                    extra: "floatinghearts"
+                    extra: "floatinghearts",
+                    expression: "happy",
+                    pose: "sit"
                 },
                 totalGames: 0,
                 bestWpm: 0,
@@ -2300,33 +2281,36 @@
 
         // --- 8B. STUDIO MASKOT KARTUN KAWAII ---
         let studioDraft = null;
-        let studioPreviewExpr = 'normal';
         let studioActiveTab = 'animal';
 
         function getMascotConfig() {
             if (!window.TypePawsMascot) {
-                return { animal: 'cat', color: '#FFB870', hat: 'none', face: 'none', extra: 'floatinghearts' };
+                return { animal: 'cat', hat: 'none', face: 'none', extra: 'floatinghearts', expression: 'happy', pose: 'sit' };
             }
             if (!state.profile.mascotConfig) {
-                // Migrasi otomatis dari emoji lama jika pengguna lama belum punya mascotConfig
                 const emojiMap = { '🐱': 'cat', '🐰': 'bunny', '🐶': 'dog', '🐼': 'panda', '🦊': 'fox' };
                 const animalId = emojiMap[state.profile.mascotEmoji] || 'cat';
-                const meta = TypePawsMascot.getAnimalMeta(animalId);
                 state.profile.mascotConfig = {
                     animal: animalId,
-                    color: meta.defaultColor,
                     hat: 'none',
                     face: 'none',
-                    extra: 'floatinghearts'
+                    extra: 'floatinghearts',
+                    expression: 'happy',
+                    pose: 'sit'
                 };
             }
             state.profile.mascotConfig = TypePawsMascot.normalizeConfig(state.profile.mascotConfig);
             return state.profile.mascotConfig;
         }
 
-        function renderCurrentMascot(expression = 'normal', className = 'w-full h-full') {
+        function renderCurrentMascot(expressionOverride = null, className = 'w-full h-full') {
             if (window.TypePawsMascot) {
-                return TypePawsMascot.renderSVG(getMascotConfig(), { expression, className });
+                const cfg = getMascotConfig();
+                return TypePawsMascot.renderSVG(cfg, {
+                    expression: expressionOverride || cfg.expression || 'happy',
+                    pose: cfg.pose || 'sit',
+                    className
+                });
             }
             return state.profile.mascotEmoji || '🐱';
         }
@@ -2338,7 +2322,7 @@
             return state.profile.mascotEmoji || '🐱';
         }
 
-        let lastGameMascotExpr = 'normal';
+        let lastGameMascotExpr = '';
         function setGameMascotExpression(expr) {
             const mascotEl = document.getElementById('game-mascot');
             if (!mascotEl) return;
@@ -2349,7 +2333,6 @@
 
         function openMascotStudio() {
             studioDraft = { ...getMascotConfig() };
-            studioPreviewExpr = 'happy';
             const nameInput = document.getElementById('studio-mascot-name');
             if (nameInput) nameInput.value = state.profile.mascotName || 'Mochi';
 
@@ -2366,7 +2349,7 @@
 
         function switchStudioTab(tab) {
             studioActiveTab = tab;
-            ['animal', 'color', 'acc'].forEach(t => {
+            ['animal', 'acc', 'style'].forEach(t => {
                 const panel = document.getElementById(`studio-tab-${t}`);
                 const btn = document.getElementById(`studio-tab-btn-${t}`);
                 if (!panel || !btn) return;
@@ -2380,42 +2363,16 @@
             });
         }
 
-        function setStudioExpression(expr) {
-            studioPreviewExpr = expr;
-            updateStudioPreview();
-            playSound('key');
-        }
-
         function setStudioAnimal(animalId) {
             if (!studioDraft || !window.TypePawsMascot) return;
             const prevMeta = TypePawsMascot.getAnimalMeta(studioDraft.animal);
             const nextMeta = TypePawsMascot.getAnimalMeta(animalId);
             studioDraft.animal = animalId;
-            // Jika warna sebelumnya masih warna asli hewan sebelumnya, otomatis ubah ke warna asli hewan baru agar serasi
-            if (!studioDraft.color || studioDraft.color.toLowerCase() === prevMeta.defaultColor.toLowerCase()) {
-                studioDraft.color = nextMeta.defaultColor;
-            }
             const nameInput = document.getElementById('studio-mascot-name');
             if (nameInput && (!nameInput.value.trim() || nameInput.value.trim() === prevMeta.defaultName)) {
                 nameInput.value = nextMeta.defaultName;
             }
-            renderStudioControls();
-            updateStudioPreview();
-            playSound('key');
-        }
-
-        function setStudioColor(hex) {
-            if (!studioDraft) return;
-            studioDraft.color = hex;
-            renderStudioColorGrid();
-            updateStudioPreview();
-        }
-
-        function resetStudioAnimalColor() {
-            if (!studioDraft || !window.TypePawsMascot) return;
-            const meta = TypePawsMascot.getAnimalMeta(studioDraft.animal);
-            studioDraft.color = meta.defaultColor;
-            renderStudioColorGrid();
+            renderStudioAnimalGrid();
             updateStudioPreview();
             playSound('key');
         }
@@ -2428,18 +2385,33 @@
             playSound('key');
         }
 
+        function setStudioExpression(exprId) {
+            if (!studioDraft) return;
+            studioDraft.expression = exprId;
+            renderStudioStyleGrids();
+            updateStudioPreview();
+            playSound('key');
+        }
+
+        function setStudioPose(poseId) {
+            if (!studioDraft) return;
+            studioDraft.pose = poseId;
+            renderStudioStyleGrids();
+            updateStudioPreview();
+            playSound('key');
+        }
+
         function randomizeMascotDraft() {
             if (!window.TypePawsMascot) return;
             const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
             const animal = pick(TypePawsMascot.ANIMALS);
-            const useCustomPalette = Math.random() > 0.35;
-            const color = useCustomPalette ? pick(TypePawsMascot.COLORS).hex : animal.defaultColor;
             const hat = pick(TypePawsMascot.HATS).id;
             const face = Math.random() > 0.45 ? 'none' : pick(TypePawsMascot.FACES).id;
             const extra = pick(TypePawsMascot.EXTRAS).id;
+            const expression = pick(TypePawsMascot.EXPRESSIONS).id;
+            const pose = pick(TypePawsMascot.POSES).id;
 
-            studioDraft = { animal: animal.id, color, hat, face, extra };
-            studioPreviewExpr = 'excited';
+            studioDraft = { animal: animal.id, hat, face, extra, expression, pose };
             const nameInput = document.getElementById('studio-mascot-name');
             if (nameInput) nameInput.value = animal.defaultName;
 
@@ -2452,27 +2424,25 @@
             const previewEl = document.getElementById('studio-mascot-preview');
             if (previewEl && window.TypePawsMascot && studioDraft) {
                 previewEl.innerHTML = TypePawsMascot.renderSVG(studioDraft, {
-                    expression: studioPreviewExpr,
+                    expression: studioDraft.expression || 'happy',
+                    pose: studioDraft.pose || 'sit',
                     className: 'w-full h-full'
                 });
             }
-            const colorPicker = document.getElementById('studio-custom-color');
-            if (colorPicker && studioDraft && /^#[0-9a-fA-F]{6}$/.test(studioDraft.color)) {
-                colorPicker.value = studioDraft.color;
+            const summaryEl = document.getElementById('studio-mascot-summary');
+            if (summaryEl && window.TypePawsMascot && studioDraft) {
+                const isEn = state.lang === 'en';
+                const a = TypePawsMascot.getAnimalMeta(studioDraft.animal);
+                const p = TypePawsMascot.POSES.find(x => x.id === studioDraft.pose) || TypePawsMascot.POSES[0];
+                const ex = TypePawsMascot.EXPRESSIONS.find(x => x.id === studioDraft.expression) || TypePawsMascot.EXPRESSIONS[0];
+                summaryEl.innerText = `${a.emoji} ${isEn ? a.nameEn : a.nameId} • ${ex.icon} ${isEn ? ex.nameEn : ex.nameId} • ${p.icon} ${isEn ? p.nameEn : p.nameId}`;
             }
-            document.querySelectorAll('.studio-expr-btn').forEach(btn => {
-                if (btn.dataset.expr === studioPreviewExpr) {
-                    btn.classList.add('ring-2', 'ring-pink-400', 'bg-pink-100', 'scale-110');
-                } else {
-                    btn.classList.remove('ring-2', 'ring-pink-400', 'bg-pink-100', 'scale-110');
-                }
-            });
         }
 
         function renderStudioControls() {
             renderStudioAnimalGrid();
-            renderStudioColorGrid();
             renderStudioAccGrids();
+            renderStudioStyleGrids();
         }
 
         function renderStudioAnimalGrid() {
@@ -2491,36 +2461,12 @@
                         : 'bg-white dark:bg-stone-900 border-stone-200 dark:border-stone-700 hover:border-pink-300 hover:bg-amber-50/50'
                 }`;
                 const miniSvg = TypePawsMascot.renderSVG(
-                    { animal: a.id, color: a.defaultColor, hat: 'none', face: 'none', extra: 'none' },
-                    { expression: 'happy', className: 'w-12 h-12' }
+                    { animal: a.id, hat: 'none', face: 'none', extra: 'none', expression: 'happy', pose: 'sit' },
+                    { className: 'w-12 h-12' }
                 );
                 btn.innerHTML = `
                     <div class="mb-0.5">${miniSvg}</div>
                     <span class="text-[11px] font-bold text-stone-700 dark:text-stone-200 leading-tight">${isEn ? a.nameEn : a.nameId}</span>
-                `;
-                grid.appendChild(btn);
-            });
-        }
-
-        function renderStudioColorGrid() {
-            const grid = document.getElementById('studio-color-grid');
-            if (!grid || !window.TypePawsMascot || !studioDraft) return;
-            grid.innerHTML = '';
-            const isEn = state.lang === 'en';
-            TypePawsMascot.COLORS.forEach(col => {
-                const isSelected = studioDraft.color.toLowerCase() === col.hex.toLowerCase();
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.onclick = () => { setStudioColor(col.hex); playSound('key'); };
-                btn.title = isEn ? col.nameEn : col.nameId;
-                btn.className = `flex flex-col items-center gap-1 p-1.5 rounded-2xl border-2 transition cursor-pointer ${
-                    isSelected
-                        ? 'border-pink-500 bg-pink-50 dark:bg-pink-900/40 ring-2 ring-pink-300 scale-105'
-                        : 'border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 hover:border-pink-300'
-                }`;
-                btn.innerHTML = `
-                    <span class="w-8 h-8 rounded-full border-2 border-stone-700/20 shadow-inner block" style="background-color: ${col.hex};"></span>
-                    <span class="text-[9px] font-bold text-stone-600 dark:text-stone-300 line-clamp-1">${(isEn ? col.nameEn : col.nameId).split(' ')[0]}</span>
                 `;
                 grid.appendChild(btn);
             });
@@ -2555,6 +2501,53 @@
             buildRow('studio-extra-grid', TypePawsMascot.EXTRAS, 'extra');
         }
 
+        function renderStudioStyleGrids() {
+            if (!window.TypePawsMascot || !studioDraft) return;
+            const isEn = state.lang === 'en';
+
+            const exprEl = document.getElementById('studio-expr-grid');
+            if (exprEl) {
+                exprEl.innerHTML = '';
+                TypePawsMascot.EXPRESSIONS.forEach(item => {
+                    const isSelected = studioDraft.expression === item.id;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.onclick = () => setStudioExpression(item.id);
+                    btn.className = `flex flex-col items-center justify-center p-2 rounded-xl border-2 transition cursor-pointer ${
+                        isSelected
+                            ? 'bg-pink-50 dark:bg-pink-900/40 border-pink-400 ring-2 ring-pink-300 text-pink-700 dark:text-pink-200'
+                            : 'bg-white dark:bg-stone-900 border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300 hover:border-pink-300'
+                    }`;
+                    btn.innerHTML = `
+                        <span class="text-lg leading-none mb-1">${item.icon}</span>
+                        <span class="text-[10px] font-bold leading-tight text-center">${isEn ? item.nameEn : item.nameId}</span>
+                    `;
+                    exprEl.appendChild(btn);
+                });
+            }
+
+            const poseEl = document.getElementById('studio-pose-grid');
+            if (poseEl) {
+                poseEl.innerHTML = '';
+                TypePawsMascot.POSES.forEach(item => {
+                    const isSelected = studioDraft.pose === item.id;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.onclick = () => setStudioPose(item.id);
+                    btn.className = `flex flex-col items-center justify-center p-2 rounded-xl border-2 transition cursor-pointer ${
+                        isSelected
+                            ? 'bg-emerald-50 dark:bg-emerald-900/40 border-emerald-400 ring-2 ring-emerald-300 text-emerald-700 dark:text-emerald-200'
+                            : 'bg-white dark:bg-stone-900 border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300 hover:border-emerald-300'
+                    }`;
+                    btn.innerHTML = `
+                        <span class="text-lg leading-none mb-1">${item.icon}</span>
+                        <span class="text-[10px] font-bold leading-tight text-center">${isEn ? item.nameEn : item.nameId}</span>
+                    `;
+                    poseEl.appendChild(btn);
+                });
+            }
+        }
+
         function saveMascotFromStudio() {
             if (!studioDraft || !window.TypePawsMascot) return;
             const cleanConfig = TypePawsMascot.normalizeConfig(studioDraft);
@@ -2574,7 +2567,7 @@
             updateHomeUI();
             if (!document.getElementById('screen-game').classList.contains('hidden')) {
                 lastGameMascotExpr = '';
-                setGameMascotExpression('happy');
+                setGameMascotExpression(cleanConfig.expression || 'happy');
             }
 
             playSound('win');
@@ -2587,11 +2580,9 @@
             state.profile.mascotName = name;
             const emojiMap = { '🐱': 'cat', '🐰': 'bunny', '🐶': 'dog', '🐼': 'panda', '🦊': 'fox' };
             if (window.TypePawsMascot && emojiMap[emoji]) {
-                const meta = TypePawsMascot.getAnimalMeta(emojiMap[emoji]);
                 state.profile.mascotConfig = {
                     ...getMascotConfig(),
-                    animal: meta.id,
-                    color: meta.defaultColor
+                    animal: emojiMap[emoji]
                 };
             }
             saveProfile();
@@ -2611,7 +2602,7 @@
             if (!p.highScoreWords[lang]) p.highScoreWords[lang] = { kb: 0, hp: 0 };
 
             const homeMascotEl = document.getElementById('home-mascot');
-            if (homeMascotEl) homeMascotEl.innerHTML = renderCurrentMascot('happy', 'w-full h-full');
+            if (homeMascotEl) homeMascotEl.innerHTML = renderCurrentMascot(null, 'w-full h-full');
             const dict = I18N[lang] || I18N.id;
             const speechEl = document.getElementById('home-mascot-speech');
             if (speechEl) speechEl.innerText = dict.homeGreeting.replace('{name}', p.mascotName || 'Mochi');
@@ -2635,10 +2626,10 @@
         function updateProfileUI() {
             const p = state.profile;
             const navAvatar = document.getElementById('nav-profile-avatar');
-            if (navAvatar) navAvatar.innerHTML = renderCurrentMascot('happy', 'w-6 h-6');
+            if (navAvatar) navAvatar.innerHTML = renderCurrentMascot(null, 'w-6 h-6');
             document.getElementById('nav-profile-name').innerText = p.name;
             const modalAvatar = document.getElementById('profile-modal-avatar');
-            if (modalAvatar) modalAvatar.innerHTML = renderCurrentMascot('happy', 'w-full h-full');
+            if (modalAvatar) modalAvatar.innerHTML = renderCurrentMascot(null, 'w-full h-full');
             document.getElementById('profile-name-input').value = p.name;
 
             // Hitung Level Pemain (setiap 3 games / 500 XP naik level)
